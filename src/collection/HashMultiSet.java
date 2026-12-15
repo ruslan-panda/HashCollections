@@ -28,8 +28,9 @@ public class HashMultiSet<T> extends AbstractHashTable<T> implements MultiSet<T>
         if (node == null) {
             insertNewNode(item, count);
         } else {
-            node.addCount(count);
-            increaseTotalSize(count);
+			// Если размер превысит лимит, счётчик останется прежним.
+			increaseTotalSize(count);
+			node.addCount(count);
         }
     }
 
